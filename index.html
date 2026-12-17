@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="An interactive data story about how far players get in soulslike games."><title>Beyond You Died — A soulslike data story</title><link rel="stylesheet" href="style.css"></head>
+<body class="trial-locked">
+<div class="reading-progress" id="progress"></div>
+<header class="masthead"><a href="#top" class="wordmark"><span class="logo">✦</span> BEYOND YOU DIED</a><nav><span id="lock-label" class="lock-label">Research locked</span><a class="research-nav" href="#research" hidden>The research</a><a class="research-nav" href="#sources" hidden>Sources</a><span class="edition">WORKING DRAFT</span></nav></header>
+<main id="top">
+<section class="hero">
+<div class="hero-copy">
+<div class="eyebrow"><span></span> A DATA STORY ABOUT DIFFICULTY</div>
+<h1>You died<span class="red">.</span><br>Did you come back?</h1>
+<p>How far do players actually get in soulslike games?</p>
+</div>
+<div class="game-wrap" id="game">
+
+<div class="game-top">
+  <div class="game-label"><span class="red">◆</span> TRIAL OF THE ASH <div id="wave">BOSS 01 / 03</div></div>
+  <div class="live-score"><span>SCORE</span><strong id="score">0000</strong></div>
+  <div class="game-hud"><span>HEALTH</span><div class="hp" role="progressbar" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="health"></div></div><span id="hpnum">100</span></div>
+</div>
+<div class="arena">
+<canvas id="arena" width="960" height="300" aria-label="Pixel-art arena with sword-wielding dinosaur and fire-breathing bird"></canvas>
+<div id="overlay" class="game-overlay"><div class="overlay-inner"><div id="overlay-title">Face your first boss.</div><p id="overlay-copy">Jump over fireballs. Strike when the bird is in reach.<br>Finish one attempt to unlock the story.</p><button id="start">Start trial</button></div></div>
+</div>
+<div class="game-bottom"><div class="keys"><span><kbd>←</kbd> <kbd>→</kbd> Move</span><span><kbd>SPACE</kbd> Jump</span><span><kbd>X</kbd> Attack</span></div><div class="touch"><button data-act="left">◀</button><button data-act="right">▶</button><button data-act="jump">Jump</button><button data-act="attack">Attack</button></div><span class="gate-status" id="gate-status">Complete a run to unlock the research.</span><button id="view-result" class="textbutton" hidden>View your result</button></div>
+</div>
+<div class="mini-note"><span>AN ORIGINAL MINI-GAME</span><span>Victory is not required. Death is a result, too.</span></div>
+</section>
+<div id="research-content" hidden inert><section class="bridge" id="result" tabindex="-1">
+<div class="bridge-copy">
+  <span class="eyebrow"><span></span> YOUR TRIAL RESULT</span>
+  <h2 id="result-title">Your attempt is complete.</h2>
+  <div class="result-score-block"><span>FINAL SCORE</span><strong id="result-score">0</strong></div>
+  <div id="personal" class="personal"></div>
+  <p id="result-copy"></p>
+  <button id="replay" class="textbutton">Try the trial again</button>
+</div>
+<div class="distribution">
+  <div class="chart-kicker">YOUR PERSONAL PROGRESSION</div>
+  <h3 id="progress-title">How far did you get?</h3>
+  <div class="progress-headline"><strong id="boss-total">0 / 3</strong><span>bosses defeated</span></div>
+  <div id="people" class="personal-grid" role="img" aria-label="Personal boss progression"></div>
+  <div class="personal-legend"><span><i class="swatch passed"></i>Defeated</span><span><i class="swatch gap"></i>Hits on unfinished boss</span><span><i class="swatch not"></i>Hits still needed</span></div>
+  <p class="source">Each square represents one successful sword strike needed to defeat that boss. This is your actual run, not a Steam statistic or a comparison with other visitors.</p>
+  <div class="steam-bridge"><span class="chart-kicker">NOW, THE REAL DATA</span><p><strong>85.7%</strong> of tracked Dark Souls III players defeated Gundyr. <strong>67.7%</strong> defeated Vordt. What happens between those achievements?</p><a class="textbutton" href="#research">Continue to the research</a></div>
+</div>
+</section>
+<section class="research-intro" id="research"><div class="eyebrow"><span></span> THE RESEARCH</div><h2>Where do we lose<br>the most players?</h2><p>Five chapters. Three writing spaces per chapter. Scroll to reveal a different chart emphasis at each step.</p><div class="index" id="toc"></div></section>
+<div id="chapters"></div>
+<section class="conclusion"><span class="eyebrow"><span></span> CONCLUSION</span><h2>What does the wall<br>really tell us?</h2><div class="blank conclusion-blank" contenteditable="true" data-placeholder="Add your final conclusion after analysing the evidence…" data-key="conclusion" role="textbox" aria-label="Conclusion draft"></div></section>
+<footer id="sources"><div><span class="wordmark"><span class="logo">✦</span> BEYOND YOU DIED</span><p>Data Storytelling · team research prototype</p><p>All cross-game values are illustrative placeholders unless marked real. This study measures achievement attainment, not individual player churn.</p></div><div><h3>Sources</h3><a href="https://steamcommunity.com/stats/374320/achievements/" target="_blank" rel="noreferrer">Steam Global Achievements</a><a href="https://steamdb.info/" target="_blank" rel="noreferrer">SteamDB (planned)</a><a href="https://howlongtobeat.com/" target="_blank" rel="noreferrer">HowLongToBeat (planned)</a><p>Snapshot: 16 December 2026</p></div><div><h3>Draft notes</h3><p>Click any writing space to add text. Drafts are stored only in this browser.</p><button id="reset-drafts" class="textbutton">Clear local draft text</button></div></footer></div>
+</main><script src="app.js"></script><script src="game.js"></script></body></html>
