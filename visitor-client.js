@@ -1,0 +1,13 @@
+'use strict';
+(()=>{
+const num=v=>Number(v).toLocaleString('en-US');
+// Optional visitor collection is separate from Steam. No network calls or persistent visitor identifier without opt-in.
+const telemetryEndpoint=(window.VISITOR_API||'').replace(/\/$/,'');
+let latestRun=null;
+const visitorBox=document.getElementById('visitor-box'),share=document.getElementById('share-run'),status=document.getElementById('visitor-status');
+function visitorResult(run){latestRun=run;visitorBox.hidden=!telemetryEndpoint;share.disabled=!telemetryEndpoint||!run;document.getElementById('visitor-distribution').innerHTML='';if(!telemetryEndpoint){status.textContent='Shared visitor results are not connected on this deployment. Your personal result is shown above; no data is sent.';share.hidden=true;document.getElementById('visitor-offer').querySelector('p').hidden=true;return}if(!run){status.textContent='No attempt recorded.';return}share.hidden=false;status.textContent='Optional — your result remains local unless you choose to share.';share.disabled=false;fetchVisitorStats()}
+async function fetchVisitorStats(){if(!telemetryEndpoint)return;try{const r=await fetch(telemetryEndpoint+'/stats',{credentials:'omit'});if(!r.ok)throw Error();const json=await r.json(),counts=json.counts;if(!Array.isArray(counts)||counts.length!==4||counts.some(n=>!Number.isInteger(n)||n<0))throw Error();const total=counts.reduce((a,b)=>a+b,0);const div=document.getElementById('visitor-distribution');div.innerHTML='<h3 style="font-size:23px">Shared attempts (n = '+total+')</h3>'+counts.map((n,i)=>'<div style="display:flex;gap:8px;align-items:center;margin:7px 0;font-size:13px"><span style="width:100px">'+i+' bosses</span><div style="height:14px;background:#e3e4dc;flex:1"><div style="background:#a43e2a;height:100%;width:'+(total?n/total*100:0)+'%"></div></div><b>'+n+'</b></div>').join('')+'<p class="figure-note">Opt-in attempts, not distinct people. Repeat runs may be counted. This is an illustrative website sample, not Steam.</p>'}catch(e){document.getElementById('visitor-distribution').textContent='Shared statistics are temporarily unavailable.'}}
+share.addEventListener('click',async()=>{if(!latestRun||!telemetryEndpoint)return;share.disabled=true;try{const response=await fetch(telemetryEndpoint+'/attempt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({run_id:latestRun.runId,bosses:latestRun.defeated}),credentials:'omit'});if(!response.ok)throw Error();status.textContent='Attempt shared. Thanks!';fetchVisitorStats()}catch(e){status.textContent='Could not share this attempt. Try again.';share.disabled=false}});
+window.visitorResult=visitorResult;
+
+})();

@@ -1,6 +1,6 @@
 # Beyond You Died
 
-Interactive Data Storytelling project. Five chapters, a short original dinosaur-knight trial, 61 games and 3,307 observed Steam achievement records. The article is a static site; open `index.html` via a local server (`python -m http.server 8000`).
+Interactive Data Storytelling project. Five chapters, a short original dinosaur-knight trial, 61 games and 3,307 observed Steam achievement records. The short editorial story is at index.html; the complete analytical appendix, filters and CSV download links are at research.html. The article is a static site; open `index.html` via a local server (`python -m http.server 8000`).
 
 ## Reproduce the analysis
 

@@ -4,14 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="An interactive data story about recorded player progression in 61 challenging and story-driven Steam games.">
 <title>Beyond You Died — How far do players get?</title>
-<link rel="stylesheet" href="style.css?v=20261226-mobile-2">
+<link rel="stylesheet" href="style.css?v=20261226-editorial-1">
+<link rel="stylesheet" href="story.css?v=20261226-editorial-1">
 </head>
-<body class="trial-locked">
+<body class="trial-locked story-page">
 <div id="reading-progress" aria-hidden="true"></div>
-<header class="masthead"><a class="wordmark" href="#top"><span>✦</span> BEYOND YOU DIED</a><nav><span id="locked-label">Research locked</span><a href="#research" class="unlocked" hidden>Research</a><a href="#method" class="unlocked" hidden>Method & data</a><a href="#team" class="unlocked" hidden>Team</a></nav></header>
+<header class="masthead"><a class="wordmark" href="#top"><span>✦</span> BEYOND YOU DIED</a><nav><span id="locked-label">Research locked</span><a href="#research" class="unlocked" hidden>Research</a><a href="research.html" class="unlocked" hidden>Research lab ↗</a><a href="#team" class="unlocked" hidden>Team</a></nav></header>
 <main id="top">
 <section class="hero" aria-label="Opening challenge">
- <div class="hero-copy"><div class="eyebrow">AN INTERACTIVE DATA STORY</div><h1>You died<span class="rust">.</span> Did you come back?</h1><p>One trial. Three bosses. What makes players keep going?</p></div>
+ <div class="hero-copy"><div class="eyebrow">A DATA STORY IN 5 CHAPTERS</div><h1><span>You died<span class="rust">.</span></span><em>Did you<br class="desktop-break"> come back?</em></h1><p>How far do players really get in difficult games?</p><div class="hero-team">Emir Balpaev · Tilekich · atau4k · MiraiMi<br><span>Fifth contributor — pending</span></div></div>
  <div class="game-wrap" id="game">
   <div class="game-top"><div><div id="wave" class="mono">BOSS 01 / 03</div><strong id="boss-name">The Cinder Crow</strong></div><div class="live-score"><span>SCORE</span><strong id="score">0</strong></div><div class="health-hud"><span>HEALTH <b id="hpnum">100</b></span><div class="hp" role="progressbar" aria-label="Player health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="health"></div></div></div></div>
   <div class="arena">
@@ -21,39 +22,71 @@
   <div class="boss-hud"><div id="boss-hint" aria-live="polite">Watch the crow. Jump over fireballs, strike when it dives.</div><div class="boss-hp"><span>ENEMY</span><div><i id="boss-health"></i></div><b id="boss-hpnum">6 / 6</b></div></div>
   <div class="game-controls"><div class="key-list"><span><kbd>←</kbd><kbd>→</kbd> Move</span><span><kbd>Space</kbd> Jump</span><span><kbd>X</kbd> Strike</span></div><div class="touch-controls" aria-label="Touch controls"><div class="move-buttons"><button data-act="left" aria-label="Move left">←</button><button data-act="right" aria-label="Move right">→</button></div><div class="action-buttons"><button data-act="jump">Jump <span aria-hidden="true">↑</span></button><button data-act="attack">Strike <span aria-hidden="true">✦</span></button></div></div><button id="end-trial" class="text-btn" hidden>End attempt</button><button id="view-result" class="primary compact" hidden>View result</button></div>
  </div>
- <div class="hero-foot"><span>Take one attempt to reveal the story.</span><button id="accessible-entry" class="text-btn" title="Alternative for readers unable to use the game">Accessibility: read without playing</button></div>
+ <div class="hero-foot"><span>Take one attempt. Then see the numbers.</span><button id="accessible-entry" class="text-btn" title="Alternative for readers unable to use the game">Read without playing (accessibility)</button></div>
 </section>
 <div id="research-content" hidden inert>
 <section id="result" class="result chapter-width" tabindex="-1">
- <div class="result-left"><div class="eyebrow">YOUR TRIAL</div><h2 id="result-title">Every attempt tells a story.</h2><span class="metric-label">FINAL SCORE</span><strong id="result-score" class="result-number">—</strong><p id="personal"></p><p id="result-copy"></p><button id="replay" class="text-btn">Try again</button></div>
+ <div class="result-left"><div class="eyebrow">YOUR ATTEMPT</div><h2 id="result-title">Every attempt tells a story.</h2><span class="metric-label">FINAL SCORE</span><strong id="result-score" class="result-number">—</strong><p id="personal"></p><p id="result-copy"></p><button id="replay" class="text-btn">Try again</button></div>
  <div class="result-right"><h3>How far did you get?</h3><div class="boss-total"><strong id="boss-total">—</strong><span>bosses defeated</span></div><div id="people" class="personal-grid"></div><div class="legend"><span><i class="swatch solid"></i>Defeated</span><span><i class="swatch accent"></i>Successful hits</span><span><i class="swatch pale"></i>Hits needed</span><span><i class="swatch outline"></i>Not reached</span></div><p class="figure-note">One square = one successful strike. Your run is separate from the Steam data below.</p>
  <div id="visitor-box" class="visitor-box" hidden><div id="visitor-offer"><p><b>Contribute your attempt?</b> Only the stage reached, bosses defeated and a random run ID are shared. No name, contact details or Steam account.</p><button class="secondary" id="share-run">Share anonymously</button><p id="visitor-status" class="figure-note" role="status"></p></div><div id="visitor-distribution"></div></div>
- <div class="transition"><span class="eyebrow">FROM ONE TRIAL TO REAL DATA</span><p id="steam-bridge"></p><a href="#research" class="primary">Continue the story</a></div></div>
+ <div class="transition"><span class="eyebrow">FROM ONE TRIAL TO REAL DATA</span><p id="steam-bridge">What does it mean when a player never records the next victory?</p><a href="#research" class="primary">Continue the story</a></div></div>
 </section>
-<section class="research-intro chapter-width" id="research"><div class="eyebrow">THE RESEARCH</div><h2>How far do we get<br>before we stop?</h2><p class="lead">We set out to test the “first-boss wall.” Steam records milestone achievements, not the moment a player quits. So we follow early victories, late-game progress and recorded endings across three groups of games — and ask what the numbers actually support.</p>
-<div class="study-overview"><div><strong id="game-count">61</strong><span>games studied</span></div><div><strong id="achievement-count">3,307</strong><span>achievement records</span></div><div><strong id="endpoint-count">60</strong><span>games with a final marker</span></div></div>
-<div class="intro-team"><span>Research team</span><strong>Emir Balpaev · Tilekich · atau4k · MiraiMi · fifth name pending</strong><a href="#team">Team details</a></div><div class="toc" id="toc"></div></section>
-<div id="chapters"></div>
-<section class="conclusion chapter-width" id="conclusion"><div class="eyebrow">THE TAKEAWAY</div><h2>Difficulty is part of the story.<br>It isn't the whole story.</h2><div id="conclusion-copy"></div><div class="final-markers" id="conclusion-viz"></div><p class="closing-question">A better question than “Should soulslikes become easier?” is: <em>what helps players keep going without removing the challenge?</em> That would require experiments or player-level data, not just achievement totals.</p></section>
-<section class="methods chapter-width" id="method"><div class="eyebrow">TRANSPARENCY</div><h2>How we measured progress</h2>
-<div class="method-grid">
-<article><h3>Our sample</h3><p>61 purposively selected Steam games: 21 soulslikes and adjacent combat games, 20 other deliberately challenging games, and 20 story-driven action/adventure comparisons. The third group is not an objectively “easy” control. The selection is not random and each game carries equal weight; this is not a player-weighted estimate for Steam overall. Editions are matched by Steam app ID.</p></article>
-<article><h3>What percentages mean</h3><p>Steam's public global achievement percentages report recorded attainment in its tracked population. We do not know the denominator count, exact number of owners, playtime, deaths, attempts or quit dates. “Not recorded” includes people who have not played, are still playing or never unlocked the achievement. A difference between aggregate milestones is not individual churn.</p></article>
-<article><h3>Recorded final markers</h3><p>One unrestricted main-campaign completion achievement gives a single observed percentage. A final-boss or other completion proxy is labeled separately. For alternate endings, the union lies between the largest individual ending rate and the smaller of their sum, 100%, and any known mandatory prerequisite rate. These are logical bounds assuming normal progression and consistent tracking, not confidence intervals. DLC, 100% completion, NG+ and difficulty-specific achievements are excluded except where explicitly described.</p></article>
-<article><h3>Early victories</h3><p>We compare the first available recorded boss achievement on a conventional route (or an achievement for any first boss). Branching/optional and later early bosses are flagged. First-mission and encounter proxies are excluded from the boss comparison. The game may have an earlier fight without a separate achievement.</p></article>
-<article><h3>Duration and reviews</h3><p>Duration = average self-reported main-story hours in the March 2026 HowLongToBeat dataset snapshot, across platforms. Reviews = visible all-time English Steam store review count and positive percentage, collected with Steam achievements on 26 December 2026. Review count is a popularity proxy, not sales. Completion, duration, reviews, game age, platform and audiences differ; comparisons are descriptive, not causal.</p></article>
-<article><h3>Correlation and uncertainty</h3><p>Spearman rank correlations are recalculated using the lower and the upper completion markers separately. The resulting pair is a sensitivity check, not a statistical confidence interval or all possible correlation bounds. We show groups separately to avoid hiding different trends. No hypothesis-test or causal claim is made.</p></article>
-</div>
-<h3>Explore the records</h3><p>All game-level values, source links, marker definitions, bounds and missing fields are available below. Select a game to inspect the exact achievement names and percentages. The achievement snapshot includes non-archived records with a published percentage returned by Steam’s public schema.</p>
-<div class="downloads"><a href="games.csv" download>Game-level dataset · CSV</a><a href="achievements.csv" download>Achievement records · CSV</a><a href="marker-coding.csv" download>Marker coding · CSV</a><a href="analysis.json" download>Summary statistics · JSON</a><a href="README.md">Reproduction notes</a><a href="research.ipynb" download>Analysis notebook · IPYNB</a></div>
-<div class="data-filters"><label>Search games <input id="data-search" type="search" placeholder="Name or Steam app ID"></label><label>Group <select id="data-group"><option value="all">All groups</option><option>Soulslike</option><option>Other challenging</option><option>Story comparison</option></select></label><span id="data-count"></span></div>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Game research data table"><table><thead><tr><th scope="col">Game</th><th scope="col">Early marker</th><th scope="col">Final marker</th><th scope="col">Main story (h)</th><th scope="col">English reviews</th><th scope="col">Positive</th></tr></thead><tbody id="data-body"></tbody></table></div><div class="table-page" id="table-page" hidden><button class="secondary" id="table-prev">← Previous</button><span id="table-current" aria-live="polite"></span><button class="secondary" id="table-next">Next →</button></div>
-<details id="record-detail"><summary>Selected game: <span id="detail-title">Dark Souls III</span></summary><div id="detail-content"></div></details>
-<div class="source-list"><h3>Sources</h3><ul><li><a href="https://steamcommunity.com/achievements/374320?l=english" target="_blank" rel="noopener">Steam Global Achievements</a> — individual per-title links in the dataset. Snapshot 26 Dec 2026.</li><li><a href="https://store.steampowered.com/app/374320/?l=english" target="_blank" rel="noopener">Steam store review summaries</a> — all-time English reviews; title-specific links in the table.</li><li><a href="https://www.kaggle.com/datasets/b4n4n4p0wer/how-long-to-beat-video-game-playtime-dataset" target="_blank" rel="noopener">HowLongToBeat video game playtime dataset</a> — Kaggle normalized snapshot (27 Mar 2026), matched to base game/edition; <a href="https://howlongtobeat.com/" target="_blank" rel="noopener">HowLongToBeat</a> individual URLs in dataset.</li><li>Mapping for the cryptic Wukong achievement labels: <a href="https://www.trueachievements.com/a584292/warring-with-wolves-achievement" target="_blank" rel="noopener">Warring with Wolves</a>; <a href="https://wukong.cskl.pl/achievement/a-duel-of-destiny/" target="_blank" rel="noopener">A Duel of Destiny</a>. Furi alternate endings: <a href="https://www.trueachievements.com/game/furi/achievements" target="_blank" rel="noopener">Furi achievement descriptions</a>.</li></ul></div>
+
+<section class="story-intro" id="research" aria-label="Research introduction">
+ <div class="intro-inner">
+  <div class="intro-title"><p class="kicker">BEYOND THE GAME</p><h2>Where do<br>players <em>stop?</em></h2><p>We traced recorded milestones in 61 Steam games. The answer is more complicated than “git gud”.</p></div>
+  <div class="intro-stats"><div><b>61</b><span>games</span></div><div><b>3,307</b><span>achievement records</span></div><div><b>3</b><span>comparison groups</span></div></div>
+ </div>
+ <div class="story-byline">Emir Balpaev · Tilekich · atau4k · MiraiMi · fifth name pending</div>
+ <div class="intro-note"><span>Steam achievements · 26 Dec 2026</span><a href="research.html#method">How we measured progress ↗</a></div>
 </section>
-<section class="team chapter-width" id="team"><div class="eyebrow">DATA STORYTELLING · TEAM PROJECT</div><h2>Beyond You Died</h2><p>Five contributors</p><div class="team-list"><div><strong>Emir Balpaev</strong><a href="https://github.com/omniscince">@omniscince</a></div><div><strong>Tilekich</strong></div><div><strong>atau4k</strong><a href="https://github.com/atau4k">@atau4k</a></div><div><strong>MiraiMi</strong></div><div class="pending"><strong>Fifth teammate</strong><span>Name to be confirmed</span></div></div><p class="figure-note">Roster uses confirmed names and handles supplied by the team; remaining full names should be added before submission.</p></section>
-<footer><a class="wordmark" href="#top"><span>✦</span> BEYOND YOU DIED</a><span>Research snapshot · 26 December 2026</span><a href="https://github.com/omniscince/beyond-you-died">Project repository</a></footer>
+
+<section class="story-chapter light" id="first-wall">
+ <div class="chapter-inner">
+  <div class="chapter-copy"><div class="kicker">01 <span>·</span> THE FIRST WALL</div><h2>The first boss isn't the whole wall.</h2><div class="display-metric" id="gap-number">17.9<span> pp</span></div><p>In Dark Souls III, <strong>85.7%</strong> recorded the first boss victory. Only <strong>67.8%</strong> recorded the second. That's the largest gap among our selected milestones.</p></div>
+  <figure class="story-figure"><div class="figure-head"><h3>Dark Souls III</h3><p>Share of tracked Steam population</p></div><div id="progress-chart" class="bar-chart"></div><figcaption><span class="legend-key"><i class="hatched"></i> Possible additional endings</span><br>Recorded milestones, not individual dropout. Ending bounds assume standard progression. <a href="research.html#first-wall">Full progression ↗</a></figcaption></figure>
+ </div>
+</section>
+
+<section class="story-chapter dark chapter-bosses" id="bosses">
+ <div class="chapter-inner reverse">
+  <div class="chapter-copy"><div class="kicker">02 <span>·</span> THE EARLY HURDLE</div><h2>Different games.<br>Different walls.</h2><p>Early boss achievements range from relatively rare to almost universal. Thymesia and Lies of P sit at very different ends of the soulslike examples.</p><p class="inline-note">14 of 21 soulslike and adjacent titles have an eligible early-boss marker.</p></div>
+  <figure class="story-figure"><div class="figure-head"><h3>Who wins the early fight?</h3><p>Four illustrative soulslike titles · % recorded</p></div><div id="boss-chart" class="bar-chart"></div><figcaption>Selected examples, not the whole sample. A missing achievement does not prove someone quit. <a href="research.html#bosses">Compare all 30 eligible games ↗</a></figcaption></figure>
+ </div>
+</section>
+
+<section class="story-chapter light" id="genres">
+ <div class="chapter-inner">
+  <div class="chapter-copy"><div class="kicker">03 <span>·</span> BEYOND SOULSLIKES</div><h2>Perhaps it's not<br>the genre.</h2><p>Other deliberately challenging games have strikingly similar median final-marker rates. Our story-driven comparison group finishes more often.</p><p class="inline-note">The pattern persists when final-boss and other proxy markers are removed.</p></div>
+  <figure class="story-figure"><div class="figure-head"><h3>How many record a final milestone?</h3><p>Game-weighted medians · 60 titles with a final marker</p></div><div id="genre-chart" class="bar-chart"></div><figcaption><span class="legend-key"><i class="hatched"></i> Possible additional endings</span><br>Bounds account for overlapping alternate endings; not confidence intervals. <a href="research.html#genres">See distributions and strict check ↗</a></figcaption></figure>
+ </div>
+</section>
+
+<section class="story-chapter dark" id="duration">
+ <div class="chapter-inner reverse">
+  <div class="chapter-copy"><div class="kicker">04 <span>·</span> TIME</div><h2>Length isn't<br>destiny.</h2><p>Getting Over It and Miles Morales both take under 8 hours on average, yet their final-marker rates are worlds apart. Across all games, duration has almost no rank association with final progress.</p><div class="stat-line"><b>0.05 / 0.12</b><span>Spearman ρ using lower / upper final bounds</span></div></div>
+  <figure class="story-figure"><div class="figure-head"><h3>Time vs. final progress</h3><p>60 games · 3 highlighted examples</p></div><div id="duration-chart" class="scatter"></div><figcaption>Each faint point is a game’s lower final-marker rate; the highlighted examples are illustrative. Elden Ring’s vertical line shows its possible ending range. <a href="research.html#duration">Explore all points and filters ↗</a></figcaption></figure>
+ </div>
+</section>
+
+<section class="story-chapter light" id="popularity">
+ <div class="chapter-inner">
+  <div class="chapter-copy"><div class="kicker">05 <span>·</span> POPULARITY</div><h2>Popular doesn't mean finished.</h2><div class="display-metric compact-metric" id="elden-reviews">441,627</div><p>Elden Ring has hundreds of thousands of English Steam reviews. Its recorded ending range is only <strong>28–40.2%</strong>. Across the sample, higher final-marker rates actually have a positive rank association with review volume.</p><p class="inline-note">Reviews are a popularity proxy, not sales. We cannot isolate difficulty’s effect.</p></div>
+  <figure class="story-figure"><div class="figure-head"><h3>Review volume vs. final progress</h3><p>60 games · review count on log scale</p></div><div id="reviews-chart" class="scatter"></div><figcaption>Faint points = lower final-marker rates; the highlighted examples are selected for illustration; dashed segments show their possible ending ranges. Spearman ρ = 0.38 / 0.43 using lower / upper bounds. <a href="research.html#popularity">Explore review volume and reception ↗</a></figcaption></figure>
+ </div>
+</section>
+
+<section class="story-end">
+ <div class="end-inner"><div class="kicker">THE TAKEAWAY</div><h2>Difficulty is part of the story.<br><em>Not the whole story.</em></h2><p>Our selected challenging games tend to have lower final-marker rates than story-driven games. But first-boss difficulty, duration, and popularity alone cannot tell us why players stop.</p>
+  <div class="end-actions"><a href="research.html" class="story-button">Explore the research lab <span>↗</span></a><a href="research.html#method" class="quiet-link">Methods, sources and datasets ↗</a></div>
+ </div>
+</section>
+<section class="story-team" id="team"><div><p class="kicker">DATA STORYTELLING · TEAM PROJECT</p><h2>Beyond You Died</h2><p>Emir Balpaev · Tilekich · atau4k · MiraiMi · fifth name pending</p></div><a href="research.html#team">Team details ↗</a></section>
+<footer class="story-footer"><a class="wordmark" href="#top">✦ BEYOND YOU DIED</a><span>Steam snapshot · 26 Dec 2026</span><a href="https://github.com/omniscince/beyond-you-died">GitHub ↗</a></footer>
 </div>
 </main>
-<script src="data.js?v=20261226-mobile-2"></script><script src="app.js?v=20261226-mobile-2"></script><script src="mobile.js?v=20261226-mobile-2"></script><script src="game.js?v=20261226-mobile-2"></script>
+<script src="data.js?v=20261226-editorial-1"></script>
+<script src="story.js?v=20261226-editorial-1"></script>
+<script src="visitor-client.js?v=20261226-editorial-1"></script>
+<script src="game.js?v=20261226-editorial-1"></script>
 </body></html>

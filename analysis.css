@@ -1,0 +1,8 @@
+/* Research appendix: visual continuity with the editorial story, full controls retained. */
+.analysis-page .masthead{background:#181c19;color:#f3eee1;border-color:#41473d}
+.analysis-page .masthead .wordmark span{color:#e6b35b}
+.analysis-page .research-intro{padding-block:60px 45px}
+.analysis-page .research-intro .lead{margin-bottom:28px}
+.analysis-page .appendix-return{display:inline-block;margin-top:18px;text-decoration:underline;color:var(--rust);font-size:.9rem}
+.analysis-page .chapter-heading{text-align:left}
+@media(max-width:760px){.analysis-page .research-intro{padding-block:35px 30px}}
