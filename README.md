@@ -26,4 +26,4 @@ The optional visitor-statistics client is deliberately disabled until a public w
 
 ## Team
 
-Emir Balpaev (@omniscince), Tilekich, @atau4k, MiraiMi, fifth teammate to be confirmed. Confirm full names and roster before submission.
+Мирлан Мирай, Балпаев Эмир, Оморов Атай, Камалов Тилек, Асанбеков Марсель.
