@@ -5,14 +5,14 @@
 <meta name="description" content="An interactive data story about recorded player progression in 61 challenging and story-driven Steam games.">
 <title>Beyond You Died — How far do players get?</title>
 <link rel="stylesheet" href="style.css?v=20261226-editorial-1">
-<link rel="stylesheet" href="story.css?v=20261226-editorial-1">
+<link rel="stylesheet" href="story.css?v=20261226-editorial-2">
 </head>
 <body class="trial-locked story-page">
 <div id="reading-progress" aria-hidden="true"></div>
 <header class="masthead"><a class="wordmark" href="#top"><span>✦</span> BEYOND YOU DIED</a><nav><span id="locked-label">Research locked</span><a href="#research" class="unlocked" hidden>Research</a><a href="research.html" class="unlocked" hidden>Research lab ↗</a><a href="#team" class="unlocked" hidden>Team</a></nav></header>
 <main id="top">
 <section class="hero" aria-label="Opening challenge">
- <div class="hero-copy"><div class="eyebrow">A DATA STORY IN 5 CHAPTERS</div><h1><span>You died<span class="rust">.</span></span><em>Did you<br class="desktop-break"> come back?</em></h1><p>How far do players really get in difficult games?</p><div class="hero-team">Emir Balpaev · Tilekich · atau4k · MiraiMi<br><span>Fifth contributor — pending</span></div></div>
+ <div class="hero-copy"><div class="eyebrow">A DATA STORY IN 5 CHAPTERS</div><h1><span>You died<span class="rust">.</span></span> <em>Did you<br class="desktop-break"> come back?</em></h1><p>How far do players really get in difficult games?</p><div class="hero-team">Emir Balpaev · Tilekich · atau4k · MiraiMi<br><span>Fifth contributor — pending</span></div></div>
  <div class="game-wrap" id="game">
   <div class="game-top"><div><div id="wave" class="mono">BOSS 01 / 03</div><strong id="boss-name">The Cinder Crow</strong></div><div class="live-score"><span>SCORE</span><strong id="score">0</strong></div><div class="health-hud"><span>HEALTH <b id="hpnum">100</b></span><div class="hp" role="progressbar" aria-label="Player health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="health"></div></div></div></div>
   <div class="arena">
@@ -64,7 +64,7 @@
 
 <section class="story-chapter dark" id="duration">
  <div class="chapter-inner reverse">
-  <div class="chapter-copy"><div class="kicker">04 <span>·</span> TIME</div><h2>Length isn't<br>destiny.</h2><p>Getting Over It and Miles Morales both take under 8 hours on average, yet their final-marker rates are worlds apart. Across all games, duration has almost no rank association with final progress.</p><div class="stat-line"><b>0.05 / 0.12</b><span>Spearman ρ using lower / upper final bounds</span></div></div>
+  <div class="chapter-copy"><div class="kicker">04 <span>·</span> TIME</div><h2>Length isn't<br>destiny.</h2><p>Getting Over It takes 6.3 hours on average; Miles Morales takes 7.8. Yet their recorded final-marker rates are <strong>9.4%</strong> and <strong>59.8%</strong>. Across all 60 games, duration has almost no rank association with final progress.</p><div class="stat-line"><b>0.05 / 0.12</b><span>Spearman ρ using lower / upper final bounds</span></div></div>
   <figure class="story-figure"><div class="figure-head"><h3>Time vs. final progress</h3><p>60 games · 3 highlighted examples</p></div><div id="duration-chart" class="scatter"></div><figcaption>Each faint point is a game’s lower final-marker rate; the highlighted examples are illustrative. Elden Ring’s vertical line shows its possible ending range. <a href="research.html#duration">Explore all points and filters ↗</a></figcaption></figure>
  </div>
 </section>

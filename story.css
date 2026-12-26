@@ -129,7 +129,7 @@
  .story-page .hero-copy{text-align:center;width:100%}
  .story-page .hero-copy .eyebrow{font-size:9.5px;letter-spacing:.14em}
  .story-page .hero h1{font-size:clamp(33px,10.2vw,53px);margin:6px 0 8px;line-height:.93}
- .story-page .hero h1>span,.story-page .hero h1 em{display:inline;white-space:normal;font-size:1em}
+ .story-page .hero h1>span,.story-page .hero h1 em{display:block;white-space:normal;font-size:1em}
  .story-page .hero h1 em{font-size:.82em}
  .desktop-break{display:none}
  .story-page .hero-copy p{font-size:15px;line-height:1.25;max-width:320px;margin:auto}
