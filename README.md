@@ -7,6 +7,7 @@ Interactive Data Storytelling project. Five chapters, a short original dinosaur-
 - `games.csv`: one row per Steam app, named early and final markers, low/high bounds, HLTB main-story duration and self-report counts, English store reviews, timestamps and per-game source URLs.
 - `achievements.csv`: 3,307 achievement observations from Steam public global achievement pages (26 Dec 2026). Values are rounded to Steam's displayed precision (one decimal). Each record is keyed by app ID + achievement ID.
 - `marker-coding.csv`: manually mapped achievement names, marker types, ending prerequisites, notes, HLTB record IDs. Missing markers are intentional. Games are a purposive sample, not a random Steam sample.
+- `research.ipynb`: executed, self-contained analysis notebook (run beside CSVs), with five charts, validation and methodological interpretation.
 - `analysis.json`: group medians, sample sizes, Spearman rank-correlation checks for the lower and upper final-marker endpoints.
 - `reproduce.py`: Python 3 standard-library validation and regeneration of `analysis.json` and `data.js` from the captured CSVs. Run `python reproduce.py` from this directory. No API key required.
 - `capture_steam.py`: repeatable snapshot collector for public Steam achievements and the English review summary. It writes new snapshots under `fresh-snapshot/`, never overwrites the research snapshot. Achievement schemas are taken from the public Steam Community page's embedded data; if Steam changes its HTML, collection fails explicitly.

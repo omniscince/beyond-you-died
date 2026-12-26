@@ -17,3 +17,4 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .figure{margin:0}
 @media(max-width:760px){.viz{overflow-x:auto;padding-bottom:2px}.viz svg{width:100%;min-width:480px;max-height:none}.figure .viz{max-height:34svh;overflow:auto}.figure{max-height:65svh}.steps .step{min-height:56svh}}
+.intro-team{max-width:700px;margin:0 auto 25px;display:flex;flex-direction:column;gap:4px;font-size:.88rem}.intro-team>span{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.intro-team>a{font-size:.82rem;color:var(--rust);text-decoration:underline;text-underline-offset:3px}.intro-team strong{font-weight:650}
