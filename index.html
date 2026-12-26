@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="An interactive data story about recorded player progression in 61 challenging and story-driven Steam games.">
 <title>Beyond You Died — How far do players get?</title>
-<link rel="stylesheet" href="style.css?v=20261226-2">
+<link rel="stylesheet" href="style.css?v=20261226-mobile-1">
 </head>
 <body class="trial-locked">
 <div id="reading-progress" aria-hidden="true"></div>
@@ -19,7 +19,7 @@
    <div class="game-overlay" id="overlay"><div class="overlay-inner"><div id="overlay-title">The first wall awaits.</div><p id="overlay-copy">Jump, dodge and strike. Victory isn't required — every attempt counts.</p><button class="primary" id="start">Start trial</button></div></div>
   </div>
   <div class="boss-hud"><div id="boss-hint" aria-live="polite">Watch the crow. Jump over fireballs, strike when it dives.</div><div class="boss-hp"><span>ENEMY</span><div><i id="boss-health"></i></div><b id="boss-hpnum">6 / 6</b></div></div>
-  <div class="game-controls"><div class="key-list"><span><kbd>←</kbd><kbd>→</kbd> Move</span><span><kbd>Space</kbd> Jump</span><span><kbd>X</kbd> Strike</span></div><div class="touch-controls"><button data-act="left" aria-label="Move left">◀</button><button data-act="right" aria-label="Move right">▶</button><button data-act="jump">Jump</button><button data-act="attack">Strike</button></div><button id="end-trial" class="text-btn" hidden>End attempt</button><button id="view-result" class="primary compact" hidden>View result</button></div>
+  <div class="game-controls"><div class="key-list"><span><kbd>←</kbd><kbd>→</kbd> Move</span><span><kbd>Space</kbd> Jump</span><span><kbd>X</kbd> Strike</span></div><div class="touch-controls" aria-label="Touch controls"><div class="move-buttons"><button data-act="left" aria-label="Move left">←</button><button data-act="right" aria-label="Move right">→</button></div><div class="action-buttons"><button data-act="jump">Jump <span aria-hidden="true">↑</span></button><button data-act="attack">Strike <span aria-hidden="true">✦</span></button></div></div><button id="end-trial" class="text-btn" hidden>End attempt</button><button id="view-result" class="primary compact" hidden>View result</button></div>
  </div>
  <div class="hero-foot"><span>Take one attempt to reveal the story.</span><button id="accessible-entry" class="text-btn" title="Alternative for readers unable to use the game">Accessibility: read without playing</button></div>
 </section>
@@ -47,7 +47,7 @@
 <h3>Explore the records</h3><p>All game-level values, source links, marker definitions, bounds and missing fields are available below. Select a game to inspect the exact achievement names and percentages. The achievement snapshot includes non-archived records with a published percentage returned by Steam’s public schema.</p>
 <div class="downloads"><a href="games.csv" download>Game-level dataset · CSV</a><a href="achievements.csv" download>Achievement records · CSV</a><a href="marker-coding.csv" download>Marker coding · CSV</a><a href="analysis.json" download>Summary statistics · JSON</a><a href="README.md">Reproduction notes</a><a href="research.ipynb" download>Analysis notebook · IPYNB</a></div>
 <div class="data-filters"><label>Search games <input id="data-search" type="search" placeholder="Name or Steam app ID"></label><label>Group <select id="data-group"><option value="all">All groups</option><option>Soulslike</option><option>Other challenging</option><option>Story comparison</option></select></label><span id="data-count"></span></div>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Game research data table"><table><thead><tr><th scope="col">Game</th><th scope="col">Early marker</th><th scope="col">Final marker</th><th scope="col">Main story (h)</th><th scope="col">English reviews</th><th scope="col">Positive</th></tr></thead><tbody id="data-body"></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Game research data table"><table><thead><tr><th scope="col">Game</th><th scope="col">Early marker</th><th scope="col">Final marker</th><th scope="col">Main story (h)</th><th scope="col">English reviews</th><th scope="col">Positive</th></tr></thead><tbody id="data-body"></tbody></table></div><div class="table-page" id="table-page" hidden><button class="secondary" id="table-prev">← Previous</button><span id="table-current" aria-live="polite"></span><button class="secondary" id="table-next">Next →</button></div>
 <details id="record-detail"><summary>Selected game: <span id="detail-title">Dark Souls III</span></summary><div id="detail-content"></div></details>
 <div class="source-list"><h3>Sources</h3><ul><li><a href="https://steamcommunity.com/achievements/374320?l=english" target="_blank" rel="noopener">Steam Global Achievements</a> — individual per-title links in the dataset. Snapshot 26 Dec 2026.</li><li><a href="https://store.steampowered.com/app/374320/?l=english" target="_blank" rel="noopener">Steam store review summaries</a> — all-time English reviews; title-specific links in the table.</li><li><a href="https://www.kaggle.com/datasets/b4n4n4p0wer/how-long-to-beat-video-game-playtime-dataset" target="_blank" rel="noopener">HowLongToBeat video game playtime dataset</a> — Kaggle normalized snapshot (27 Mar 2026), matched to base game/edition; <a href="https://howlongtobeat.com/" target="_blank" rel="noopener">HowLongToBeat</a> individual URLs in dataset.</li><li>Mapping for the cryptic Wukong achievement labels: <a href="https://www.trueachievements.com/a584292/warring-with-wolves-achievement" target="_blank" rel="noopener">Warring with Wolves</a>; <a href="https://wukong.cskl.pl/achievement/a-duel-of-destiny/" target="_blank" rel="noopener">A Duel of Destiny</a>. Furi alternate endings: <a href="https://www.trueachievements.com/game/furi/achievements" target="_blank" rel="noopener">Furi achievement descriptions</a>.</li></ul></div>
 </section>
@@ -55,5 +55,5 @@
 <footer><a class="wordmark" href="#top"><span>✦</span> BEYOND YOU DIED</a><span>Research snapshot · 26 December 2026</span><a href="https://github.com/omniscince/beyond-you-died">Project repository</a></footer>
 </div>
 </main>
-<script src="data.js?v=20261226-2"></script><script src="app.js?v=20261226-2"></script><script src="game.js?v=20261226-2"></script>
+<script src="data.js?v=20261226-mobile-1"></script><script src="app.js?v=20261226-mobile-1"></script><script src="mobile.js?v=20261226-mobile-1"></script><script src="game.js?v=20261226-mobile-1"></script>
 </body></html>

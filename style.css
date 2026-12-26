@@ -18,3 +18,161 @@
 .figure{margin:0}
 @media(max-width:760px){.viz{overflow-x:auto;padding-bottom:2px}.viz svg{width:100%;min-width:480px;max-height:none}.figure .viz{max-height:34svh;overflow:auto}.figure{max-height:65svh}.steps .step{min-height:56svh}}
 .intro-team{max-width:700px;margin:0 auto 25px;display:flex;flex-direction:column;gap:4px;font-size:.88rem}.intro-team>span{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.intro-team>a{font-size:.82rem;color:var(--rust);text-decoration:underline;text-underline-offset:3px}.intro-team strong{font-weight:650}
+
+/* Phone layout: native portrait arena, thumb controls and inline step figures. */
+.mobile-figure,.table-page{display:none}
+.touch-controls .move-buttons,.touch-controls .action-buttons{display:flex;gap:6px}
+.touch-controls button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.touch-controls button:active{background:var(--ink);color:white}
+.touch-controls button span{font-size:.8em;margin-left:3px}
+@media(max-width:760px){
+ html{scroll-padding-top:12px}
+ body.trial-locked{overflow-y:auto;overscroll-behavior-y:none}
+ .masthead{height:auto;min-height:49px;gap:8px;padding:8px 14px;flex-wrap:wrap;align-items:center}
+ .masthead .wordmark{font-size:.72rem;letter-spacing:.09em}
+ .masthead nav{gap:12px;font-size:.75rem}
+ .masthead nav a{padding:7px 0}
+ .hero{height:auto;min-height:calc(100svh - 50px);max-width:600px;padding:12px 12px max(12px,env(safe-area-inset-bottom));gap:12px;justify-content:center}
+ .hero-copy .eyebrow{font-size:.66rem;letter-spacing:.12em}
+ .hero h1{font-size:clamp(34px,9vw,52px);line-height:.98;margin:9px 0}
+ .hero-copy p{font-size:clamp(14px,3.9vw,18px);max-width:300px;margin:auto}
+ .game-wrap{flex:none;min-width:0}
+ .game-top{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:7px;padding:10px 9px}
+ .game-top>div:first-child{min-width:0;line-height:1.15}
+ .game-top .mono{font-size:.62rem;letter-spacing:0}
+ .game-top strong:not(#score){display:block;margin-top:3px;font-size:.76rem;overflow-wrap:anywhere}
+ .live-score{gap:3px}.live-score>span,.health-hud>span{font-size:.62rem}
+ .live-score strong{font-size:clamp(26px,8vw,35px)}
+ .health-hud{max-width:100px}.hp{height:7px}
+ .arena{flex:none;touch-action:none}
+ .arena canvas{width:100%;max-height:34svh;aspect-ratio:auto;object-fit:contain}
+ .game-overlay{padding:8px;background:#f7f6eee8}
+ .overlay-inner{padding:4px;max-width:285px}
+ .overlay-inner>div{font-size:clamp(23px,6.5vw,31px)}
+ .overlay-inner p{font-size:13px;line-height:1.35;margin:7px 0 12px}
+ .overlay-inner .primary{min-height:44px;padding:8px 20px;font-size:.88rem}
+ .boss-hud{min-height:46px;font-size:.74rem;padding:7px 9px;gap:8px}
+ .boss-hud #boss-hint{min-width:0;line-height:1.3}
+ .boss-hp{gap:5px}.boss-hp>div{width:34px}
+ .game-controls{padding:8px;gap:8px;justify-content:center}
+ .touch-controls{display:flex;justify-content:space-between;width:100%;gap:14px}
+ .touch-controls .move-buttons,.touch-controls .action-buttons{gap:5px}
+ .touch-controls button{min-width:45px;min-height:49px;padding:8px 10px;font-size:14px;border-radius:4px;background:var(--panel);touch-action:none}
+ .move-buttons button{font-size:22px;padding:4px 12px}
+ .action-buttons button:last-child{background:var(--ink);border-color:var(--ink);color:white}
+ .action-buttons button:last-child:active{background:var(--rust)}
+ .game-controls #end-trial{min-height:36px;padding:4px 12px}
+ .game-controls #view-result{width:100%;min-height:44px}
+ .hero-foot{flex-wrap:wrap;justify-content:center;text-align:center;gap:3px;font-size:.72rem}
+ .hero-foot:has(button[hidden]){display:none}
+ .hero-foot button{display:block;min-height:34px;font-size:.72rem}
+ .chapter-width{padding-left:18px;padding-right:18px}
+ .result{min-height:0;padding-top:38px;padding-bottom:40px}
+ .result-left h2{font-size:clamp(39px,10vw,52px);margin-bottom:18px}
+ .result-left p{font-size:18px;line-height:1.5}
+ .result-number{font-size:76px;margin-bottom:8px}
+ .result-left{margin-bottom:30px}
+ .boss-total strong{font-size:48px}
+ .boss-row{grid-template-columns:minmax(0,1fr) 42px;gap:5px 10px;margin:14px 0}
+ .boss-row>div:first-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+ .boss-row b{font-size:15px}.boss-row small{font-size:12px}
+ .hit-cells{grid-column:1;width:100%;max-width:100%;gap:4px}
+ .hit-cell{max-width:36px}
+ .result-right .legend{font-size:11px;gap:8px 12px}
+ .transition p{font-size:19px}
+ .transition>a{width:100%;min-height:48px}
+ .research-intro{padding-block:44px}
+ .research-intro h2{font-size:clamp(36px,10vw,52px)}
+ .lead{font-size:20px;line-height:1.45;text-align:left;margin-bottom:25px}
+ .study-overview{margin-block:20px}
+ .study-overview>div{min-width:0;padding:12px 5px}
+ .study-overview strong{font-size:clamp(29px,8vw,38px)}
+ .study-overview span{font-size:.69rem;line-height:1.25}
+ .toc{gap:6px 12px}.toc a{font-size:.82rem;padding:8px 0}
+ .chapter{padding:39px 14px 35px;max-width:600px}
+ .chapter-heading{text-align:left;padding:0 4px 12px;margin:0 0 12px}
+ .chapter-heading h2{font-size:clamp(31px,8.5vw,43px);line-height:1.08;margin:9px 0 12px}
+ .chapter-heading p{font-size:15px;line-height:1.5}
+ .scrolly{display:block}
+ .scrolly>.figure{display:none}
+ .steps{width:100%}
+ .steps .step{display:block;min-height:0;opacity:1;padding:22px 0 26px;margin:0;border-top:1px solid var(--line)}
+ .step .big{font-size:clamp(40px,12vw,58px);line-height:1.05;padding:0 4px;overflow-wrap:break-word;margin-bottom:8px}
+ .step h3{font-size:clamp(25px,7.2vw,32px);margin:0 4px 12px;line-height:1.17}
+ .step>p{font:18px/1.52 var(--serif);margin:0 4px 12px}
+ .step>.small{font:14px/1.5 var(--sans);margin:10px 4px 0}
+ .mobile-figure{display:block;position:static;max-height:none;overflow:visible;order:initial;box-shadow:none;margin:14px 0 0;padding:12px;border-radius:3px;min-width:0}
+ .mobile-figure h3{font-size:20px;line-height:1.15;margin:0 0 5px}
+ .mobile-figure .subtitle{font-size:12px;line-height:1.4;margin-bottom:8px}
+ .mobile-figure .viz{max-height:none;overflow:visible;width:100%;padding:0}
+ .mobile-figure .viz svg,.final-markers svg{display:block;min-width:0;max-width:100%;max-height:none;width:100%;height:auto;overflow:visible}
+ .mobile-figure .figure-controls{gap:5px;margin:10px 0}
+ .mobile-figure .figure-controls button{font-size:12px;min-height:36px;padding:5px 8px;line-height:1.2}
+ .mobile-figure .chart-legend{font-size:11px;line-height:1.25;gap:6px 10px;margin:7px 0 9px}
+ .mobile-figure .chart-status{font-size:12px;line-height:1.4;margin:8px 0 0}
+ .mobile-figure .chart-hover{font-size:12px;line-height:1.5;overflow-wrap:anywhere;margin:6px 0}
+ .mobile-figure .figure-caption{font-size:11.5px;line-height:1.5;padding-top:9px;margin-top:8px}
+ .mobile-figure .dots{display:none}
+ .mobile-pagination{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:7px 0}
+ .mobile-pagination button{border:1px solid var(--line);background:var(--paper);padding:7px 10px;min-height:40px;font-size:.78rem;font-weight:650;color:var(--ink)}
+ .mobile-pagination span{font-size:.76rem;color:var(--muted);text-align:center}
+ .conclusion{padding-block:42px}
+ .conclusion h2{font-size:36px}
+ .final-markers{padding:12px;margin:22px auto}
+ .final-markers .figure-note{font-size:12px}
+ .methods h2,.team h2{font-size:36px;overflow-wrap:anywhere}
+ .method-grid p{font-size:14px}
+ .downloads{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .downloads a{font-size:12px;padding:10px;min-height:45px;display:flex;align-items:center}
+ .data-filters{display:grid;grid-template-columns:1fr;gap:8px}
+ .data-filters input,.data-filters select{width:100%;font-size:16px;min-height:44px}
+ .table-scroll{max-height:none;overflow:visible;border:0;background:transparent}
+ .table-scroll table,.table-scroll tbody{display:block;width:100%;white-space:normal}
+ .table-scroll thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .table-scroll tr{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--panel);border:1px solid var(--line);margin:0 0 9px}
+ .table-scroll td{display:block;min-width:0;padding:9px 10px;font-size:14px;border-bottom:1px solid #e8e8e1;overflow-wrap:anywhere}
+ .table-scroll td:first-child{grid-column:1/-1;font-size:16px}
+ .table-scroll td:first-child button{min-height:36px}
+ .table-scroll td:not(:first-child)::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted);font-weight:600;margin-bottom:2px}
+ .table-scroll td small{font-size:11px}
+ .table-page{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:12px 0}
+ .table-page .secondary{padding:8px 10px;font-size:12px;min-height:42px}
+ .table-page span{font-size:12px;text-align:center}
+ #detail-content{overflow-wrap:anywhere;font-size:14px}
+ footer{padding:20px 18px max(20px,env(safe-area-inset-bottom));gap:10px}
+}
+@media(max-width:360px){
+ .masthead{padding:7px 10px}.masthead nav{gap:9px}
+ .hero{padding:8px 8px 9px;gap:7px}
+ .hero h1{font-size:34px}.hero-copy p{font-size:14px}
+ .touch-controls{gap:6px}.touch-controls button{min-width:42px;padding:6px 7px;font-size:13px}
+ .move-buttons button{font-size:20px}
+ .arena canvas{max-height:30svh}
+ .game-top{padding:7px}.boss-hud{min-height:39px}
+ .mobile-figure{padding:9px}.chapter{padding-inline:10px}
+ .figure .chart-legend{gap:5px 8px}
+}
+@media(max-width:760px) and (max-height:650px){
+ .hero{padding-block:6px;gap:6px}
+ .hero-copy h1{font-size:clamp(30px,8vw,39px);margin:5px 0}
+ .hero-copy p{font-size:14px}
+ .game-top{padding-block:6px}
+ .arena canvas{max-height:30svh}
+ .hero-foot button{min-height:26px}
+ .game-controls{padding:5px}
+ .touch-controls button{min-height:45px}
+ .boss-hud{min-height:37px;padding-block:4px}
+}
+@media (max-height:540px) and (orientation:landscape) and (pointer:coarse){
+ .masthead{min-height:38px;height:38px}
+ .hero{min-height:calc(100svh - 38px);height:auto;max-width:100%;padding:5px 12px;gap:5px}
+ .hero h1{font-size:30px;margin:3px 0}.hero-copy p{font-size:13px}
+ .hero-copy .eyebrow{font-size:10px}
+ .game-top{padding:4px 10px}
+ .arena canvas{max-height:28svh}
+ .game-controls{padding:4px 8px}
+ .touch-controls{width:auto;flex:1;justify-content:space-between}
+ .touch-controls button{min-height:40px}
+ .boss-hud{min-height:30px;padding:4px 10px}
+ .hero-foot{font-size:11px}
+}
