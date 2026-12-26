@@ -1,0 +1,157 @@
+{
+  "stages": [
+    {
+      "label": "First bonfire",
+      "value": 93.9,
+      "achievement": "Enkindle"
+    },
+    {
+      "label": "Iudex Gundyr",
+      "value": 85.7,
+      "achievement": "Iudex Gundyr"
+    },
+    {
+      "label": "Vordt",
+      "value": 67.8,
+      "achievement": "Vordt of the Boreal Valley"
+    },
+    {
+      "label": "Abyss Watchers",
+      "value": 55.0,
+      "achievement": "Lords of Cinder: Abyss Watchers"
+    },
+    {
+      "label": "High Lord Wolnir",
+      "value": 52.9,
+      "achievement": "High Lord Wolnir"
+    },
+    {
+      "label": "Pontiff Sulyvahn",
+      "value": 49.4,
+      "achievement": "Pontiff Sulyvahn"
+    },
+    {
+      "label": "Twin Princes",
+      "value": 42.7,
+      "achievement": "Lord of Cinder: Lothric, Younger Prince"
+    }
+  ],
+  "summary": {
+    "Soulslike": {
+      "games": 21,
+      "complete_n": 21,
+      "median_low": 23.9,
+      "median_high": 31.5,
+      "strict_n": 15,
+      "strict_low": 23.9,
+      "strict_high": 31.5,
+      "boss_n": 14,
+      "boss_median": 70.4
+    },
+    "Other challenging": {
+      "games": 20,
+      "complete_n": 19,
+      "median_low": 23.9,
+      "median_high": 29.5,
+      "strict_n": 15,
+      "strict_low": 24.4,
+      "strict_high": 32.8,
+      "boss_n": 12,
+      "boss_median": 72.55000000000001
+    },
+    "Story comparison": {
+      "games": 20,
+      "complete_n": 20,
+      "median_low": 37.6,
+      "median_high": 37.6,
+      "strict_n": 17,
+      "strict_low": 40.7,
+      "strict_high": 40.7,
+      "boss_n": 4,
+      "boss_median": 75.8
+    }
+  },
+  "associations": {
+    "hours": {
+      "all": {
+        "n": 60,
+        "low": 0.05,
+        "high": 0.12
+      },
+      "groups": {
+        "Soulslike": {
+          "n": 21,
+          "low": 0.47,
+          "high": 0.55
+        },
+        "Other challenging": {
+          "n": 19,
+          "low": 0.05,
+          "high": 0.14
+        },
+        "Story comparison": {
+          "n": 20,
+          "low": -0.49,
+          "high": -0.51
+        }
+      }
+    },
+    "review_count": {
+      "all": {
+        "n": 60,
+        "low": 0.38,
+        "high": 0.43
+      },
+      "groups": {
+        "Soulslike": {
+          "n": 21,
+          "low": 0.53,
+          "high": 0.78
+        },
+        "Other challenging": {
+          "n": 19,
+          "low": 0.24,
+          "high": 0.25
+        },
+        "Story comparison": {
+          "n": 20,
+          "low": -0.21,
+          "high": -0.16
+        }
+      }
+    },
+    "positive_percent": {
+      "all": {
+        "n": 60,
+        "low": 0.4,
+        "high": 0.48
+      },
+      "groups": {
+        "Soulslike": {
+          "n": 21,
+          "low": 0.46,
+          "high": 0.72
+        },
+        "Other challenging": {
+          "n": 19,
+          "low": 0.44,
+          "high": 0.45
+        },
+        "Story comparison": {
+          "n": 20,
+          "low": 0.34,
+          "high": 0.37
+        }
+      }
+    }
+  },
+  "counts": {
+    "games": 61,
+    "achievements": 3307,
+    "completion": 60,
+    "hours": 61,
+    "reviews": 61,
+    "direct_bosses": 30,
+    "souls_bosses": 14
+  }
+}

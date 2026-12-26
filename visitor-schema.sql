@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS attempts (
+ run_id TEXT PRIMARY KEY,
+ bosses INTEGER NOT NULL CHECK (bosses BETWEEN 0 AND 3)
+);
